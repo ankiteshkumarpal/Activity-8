@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pulse Mini Mag</title><style>
+body{font-family:Arial;margin:0;background:#fafafa}header{display:flex;justify-content:space-between;padding:10px 14px;background:#ff6b6b;color:#fff}nav a{color:#fff;margin-left:10px;text-decoration:none}
+.c{padding:14px;max-width:900px;margin:auto}.row{display:flex;gap:10px}.card{background:#fff;padding:10px;border-radius:8px}
+.slide{display:none}.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.thumb{width:70px;height:50px;object-fit:cover;border-radius:6px}.article{display:flex;gap:8px;background:#fff;padding:10px;border-radius:8px}
+.input{flex:1;padding:8px;border:1px solid #ddd;border-radius:6px}.btn{background:#6be9a6;padding:8px 10px;border:0;border-radius:6px}
+</style></head><body>
+<header><b>Pulse</b><nav><a href=#w>World</a><a href=#t>Tech</a><a href=#l>Life</a></nav></header>
+<div class=c>
+<div class=row>
+<div class="card" style="flex:1" id=car>
+<div class="slide active"><img class=thumb src="https://picsum.photos/id/1043/200"><h4>Climate Summit</h4></div>
+<div class="slide"><img class=thumb src="https://picsum.photos/id/1035/200"><h4>Battery Breakthrough</h4></div></div>
+<div class=card style="width:220px"><b>Featured</b><p>5‑min climate guide.</p></div></div>
+
+<h3 id=w>World</h3><div class=grid>
+<div class=article><img class=thumb src="https://picsum.photos/id/1011/200"><div>Border Talks</div></div>
+<div class=article><img class=thumb src="https://picsum.photos/id/1012/200"><div>Markets</div></div>
+<div class=article><img class=thumb src="https://picsum.photos/id/1016/200"><div>Health</div></div></div>
+
+<h3 id=t>Tech</h3><div class=grid>
+<div class=article><img class=thumb src="https://picsum.photos/id/1025/200"><div>AI Tools</div></div>
+<div class=article><img class=thumb src="https://picsum.photos/id/1027/200"><div>Open Source</div></div>
+<div class=article><img class=thumb src="https://picsum.photos/id/1033/200"><div>Security</div></div></div>
+
+<div class=card><b>Subscribe</b><div style="display:flex;gap:6px;margin-top:6px"><input id=e class=input placeholder=email><button class=btn onclick=sub()>Join</button></div></div>
+<div id=m class=card style="display:none;margin-top:10px"></div>
+</div>
+<script>
+let i=0,s=document.querySelectorAll('.slide');setInterval(()=>{s[i].classList.remove('active');i=(i+1)%s.length;s[i].classList.add('active')},3000);
+function sub(){let v=e.value;if(!v.includes('@'))return sh('Enter valid email');sh('Thanks!')}function sh(t){m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500)}
+</script>
+</body></html>
